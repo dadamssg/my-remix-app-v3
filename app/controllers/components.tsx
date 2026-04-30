@@ -1,26 +1,19 @@
 import type { BuildAction } from 'remix/fetch-router'
 import { css } from 'remix/ui'
 import { Button } from 'remix/ui/button'
-import { Option, Select } from 'remix/ui/select'
 import { theme } from 'remix/ui/theme'
 
 import type { routes } from '../routes.ts'
 import { Layout } from '../ui/layout.tsx'
 import { render } from '../utils/render.tsx'
+import { SelectSection } from '../ui/select.tsx';
+import { sectionStyle } from '../ui/section.ts';
 
 export const components: BuildAction<'GET', typeof routes.components> = {
   handler({ request }) {
     return render(<ComponentsPage />, request)
   },
 }
-
-const sectionStyle = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space.md,
-  padding: `${theme.space.lg} 0`,
-  borderBottom: `1px solid ${theme.colors.border.subtle}`,
-})
 
 const rowStyle = css({
   display: 'flex',
@@ -36,10 +29,6 @@ const pageStyle = css({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.space.lg,
-})
-
-const selectFieldStyle = css({
-  width: '220px',
 })
 
 function ComponentsPage() {
@@ -64,42 +53,7 @@ function ComponentsPage() {
           </div>
         </section>
 
-        <section mix={sectionStyle}>
-          <h2>Select</h2>
-          <form
-            method="post"
-            mix={css({
-              display: 'flex',
-              flexDirection: 'column',
-              gap: theme.space.md,
-              alignItems: 'flex-start',
-            })}
-          >
-            <label
-              mix={css({
-                display: 'flex',
-                flexDirection: 'column',
-                gap: theme.space.xs,
-                fontSize: theme.fontSize.sm,
-                color: theme.colors.text.secondary,
-              })}
-            >
-              <span>Favorite framework</span>
-              <span mix={selectFieldStyle}>
-                <Select name="framework" defaultLabel="Pick one" defaultValue="remix">
-                  <Option value="remix" label="Remix" />
-                  <Option value="react" label="React" />
-                  <Option value="vue" label="Vue" />
-                  <Option value="svelte" label="Svelte" />
-                  <Option value="solid" label="Solid" />
-                </Select>
-              </span>
-            </label>
-            <Button tone="primary" type="submit">
-              Save
-            </Button>
-          </form>
-        </section>
+        <SelectSection />
       </div>
     </Layout>
   )
