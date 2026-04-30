@@ -1,0 +1,28 @@
+{
+  "name": "my-remix-app-v3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n server,css -c blue,magenta \"tsx watch server.ts\" \"npm run dev:css\"",
+    "dev:css": "tailwindcss -i ./app/tailwind.css -o ./app/assets/tailwind.css --watch",
+    "build:css": "tailwindcss -i ./app/tailwind.css -o ./app/assets/tailwind.css --minify",
+    "prestart": "npm run build:css",
+    "start": "tsx server.ts",
+    "test": "tsx --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "dependencies": {
+    "remix": "^3.0.0-beta.0",
+    "tsx": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.4",
+    "@types/node": "latest",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.2.4",
+    "typescript": "latest"
+  }
+}

@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+@source './controllers/**/*.{ts,tsx}';
+@source './ui/**/*.{ts,tsx}';
